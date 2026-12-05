@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "Bundler",
     "strict": true,
     "jsx": "preserve",
     "esModuleInterop": true,
@@ -11,15 +11,13 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "allowSyntheticDefaultImports": true,
-    "types": ["vitepress/client"],
-    "baseUrl": ".",
+    "types": ["node", "vitepress/client"],
     "paths": {
       "@/*": ["./*"]
     }
   },
   "include": [
-    "website/**/*.ts",
-    "website/**/*.d.ts",
+    "types/**/*.ts",
     ".vitepress/**/*.ts",
     ".vitepress/**/*.vue"
   ],

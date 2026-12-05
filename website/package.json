@@ -8,6 +8,8 @@
     "dev": "vitepress dev",
     "predev": "node --import tsx/esm ./node_modules/gulp/bin/gulp.js generateMetadata",
     "build": "vitepress build",
+    "pretypecheck": "npm run prebuild",
+    "typecheck": "vue-tsc --noEmit",
     "prebuild": "node --import tsx/esm ./node_modules/gulp/bin/gulp.js generateMetadata",
     "preview": "vitepress preview",
     "gulp": "node --import tsx/esm ./node_modules/gulp/bin/gulp.js",
@@ -36,7 +38,8 @@
     "tsx": "^4.20.6",
     "typescript": "^5.9.2",
     "vitepress": "^1.6.4",
-    "vue": "^3.5.20"
+    "vue": "^3.5.20",
+    "vue-tsc": "3.4.0"
   },
   "volta": {
     "node": "26.14.0",
