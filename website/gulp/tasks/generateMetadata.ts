@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { src, dest, type TaskFunction } from 'gulp';
 import replace from 'gulp-replace';
 import rename from 'gulp-rename';
@@ -7,12 +8,12 @@ import gitrev from 'git-rev-sync';
 const siteMetadata = {
   app_info_name: 'mfsbo',
   app_info_released_on: new Date().toISOString(),
-  app_info_commitShortHash: gitrev.short('./../'),
+  app_info_commitShortHash: gitrev.short(fileURLToPath(new URL('../../../', import.meta.url))),
   app_info_version: pkgj.version,
 };
 
-const templatePath = './../website/templates/metadata.template';
-const outputPath = './../website/.vitepress/theme/';
+const templatePath = 'templates/metadata.template';
+const outputPath = '.vitepress/theme';
 
 // create a gulp task to generate metadata.ts from template
 export const generateMetadata: TaskFunction = () => {

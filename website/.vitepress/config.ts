@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { siteMetadata } from './theme/metadata'
+import { siteMetadata } from './theme/metadata.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
