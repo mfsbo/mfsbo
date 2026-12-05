@@ -60,9 +60,13 @@ Leadership differentiators:
 
 ### Languages & Frameworks
 
-- C#, .NET/.NET Core (2.1 → 8, Aspire adoption)
+- C#, .NET Core 2.1, .NET 6–11 and .NET Aspire
 - PHP (Laravel, Lumen), JavaScript/TypeScript
 - Vue, React, Angular (legacy + modern adoption cycles)
+
+### AI & LLM Integration
+
+- OpenAI API experience with Sol (6.1 and 6.2), Terra and the Decisions API
 
 ### Cloud & Infrastructure
 
