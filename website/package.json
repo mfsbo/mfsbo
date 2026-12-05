@@ -34,7 +34,7 @@
     "gulp-rename": "^2.1.0",
     "gulp-replace": "^1.1.4",
     "typescript": "6.0.3",
-    "vitepress": "^1.6.4",
+    "vitepress": "2.0.0-alpha.21",
     "vue": "^3.5.20",
     "vue-tsc": "3.4.0"
   },
