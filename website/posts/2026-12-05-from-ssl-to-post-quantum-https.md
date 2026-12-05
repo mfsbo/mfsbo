@@ -1,6 +1,6 @@
 ---
 title: "From SSL to Post-Quantum HTTPS"
-description: "What HTTPS actually proves, how quickly web security changes, and why Cloudflare and Let's Encrypt are accelerating the move to post-quantum certificates."
+description: "What HTTPS actually proves, how quickly web security changes, and what Google, Cloudflare and Let's Encrypt are changing as the web moves towards post-quantum security."
 date: 2026-12-05T00:00:00.000Z
 preview: "A patch can arrive in a day, a browser can retire an old protocol in weeks, and a new kind of certificate can take years to reach the web."
 draft: false
@@ -19,6 +19,10 @@ type: default
 # From SSL to Post-Quantum HTTPS
 
 Before I enter a password or pay for something online, I want two answers. **Am I connected to the domain I meant to visit? Can someone else read or change what I send?** A certificate helps answer the first question. The encrypted connection answers the second.
+
+On 3 December 2026, three announcements showed how quickly that work is moving. **Google** set out a March 2027 change to which certificate authorities Chrome will trust. **Cloudflare** moved its target for completing the shift to post-quantum cryptography from 2029 to 2027, citing AI-accelerated research as one reason for moving faster. **Let's Encrypt** said it was speeding up work on a new kind of certificate designed to withstand attacks from future quantum computers, with an early February 2027 target. Browsers, network providers and certificate authorities each have a part in keeping HTTPS trustworthy. [Google Chrome's announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/) · [Cloudflare's announcement](https://blog.cloudflare.com/project-quantum-leap/) · [Let's Encrypt's plans](https://letsencrypt.org/2026/12/03/crypto-algorithms)
+
+That week raises a question worth taking back to the early days of SSL. When researchers find a weakness, how long does it take for a fix to reach the people using the web?
 
 We still say “SSL certificate”, even though the protocol protecting modern HTTPS is TLS. That old name makes it easy to lump together three things that have evolved at different speeds. The certificate proves the site's identity at the domain level, the handshake establishes shared secrets, and a cipher protects the traffic. Each piece can be upgraded on its own timetable. [TLS 1.3 specification](https://www.rfc-editor.org/rfc/rfc9846.html)
 
