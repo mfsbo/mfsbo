@@ -1,0 +1,62 @@
+name: Bump blog version
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump for main
+        type: choice
+        required: true
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-version-bump
+  cancel-in-progress: false
+
+jobs:
+  bump-version:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: website/package.json
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Bump version and push commit and tag
+        env:
+          VERSION_BUMP: ${{ inputs.bump }}
+        run: |
+          case "$VERSION_BUMP" in
+            patch|minor|major) ;;
+            *) exit 1 ;;
+          esac
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          npm version "$VERSION_BUMP" --no-git-tag-version --ignore-scripts
+          tag="v$(node -p "require('./package.json').version")"
+          git add -- package.json package-lock.json
+          git commit -m "chore(release): $tag"
+          git tag -a "$tag" -m "$tag"
+          npm run postversion
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/$tag"

@@ -11,6 +11,7 @@
     "pretypecheck": "npm run prebuild",
     "typecheck": "vue-tsc --noEmit && tsc -p tsconfig.gulp.json",
     "prebuild": "gulp generateMetadata",
+    "postversion": "gulp generateMetadata",
     "preview": "vitepress preview",
     "gulp": "gulp",
     "gulp:tasks": "gulp --tasks"
