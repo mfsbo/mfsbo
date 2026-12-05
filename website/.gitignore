@@ -20,6 +20,3 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
-
-# Ignore generated metadata file
-.vitepress/theme/metadata.ts
