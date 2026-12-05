@@ -18,12 +18,11 @@
     "forceConsistentCasingInFileNames": true,
     
     // Path aliases
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./*"]
     },
     
-    // Don't emit files (Gulp runs via ts-node)
+    // Type-check only
     "noEmit": true
   },
   "include": [

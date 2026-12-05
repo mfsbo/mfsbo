@@ -1,7 +1,7 @@
-import { src, dest, TaskFunction } from 'gulp';
+import { src, dest, type TaskFunction } from 'gulp';
 import replace from 'gulp-replace';
 import rename from 'gulp-rename';
-import pkgj from './../../package.json';
+import pkgj from '../../package.json' with { type: 'json' };
 import gitrev from 'git-rev-sync';
 
 const siteMetadata = {

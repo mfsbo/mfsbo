@@ -1,5 +1,5 @@
 import type { TaskFunction } from 'gulp';
-import type { Post } from '@/types/post';
+import type { Post } from '@/types/post.js';
 
 /**
  * Test Alias task - demonstrates @/ path alias usage in Gulp tasks
@@ -9,11 +9,12 @@ export const testAlias: TaskFunction = (cb) => {
   const examplePost: Post = {
     url: '/example',
     title: 'Example Post from Modular Gulp Task',
-    date: new Date(),
+    date: new Date('2025-10-05T00:00:00Z'),
     description: 'Testing @/ alias in modular Gulp tasks',
     category: 'test',
     tags: ['gulp', 'typescript', 'alias', 'modular'],
     year: 2025,
+    month: 9,
     displayDate: 'Oct 05'
   };
   
