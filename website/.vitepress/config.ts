@@ -1,15 +1,9 @@
 import { defineConfig } from 'vitepress'
-import { execFileSync } from 'node:child_process'
-import { dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import packageInfo from '../package.json' with { type: 'json' }
+import path from 'path'
+import { fileURLToPath } from 'url'
+import { siteMetadata } from './theme/metadata.ts'
 
-const websiteRoot = dirname(fileURLToPath(new URL('../package.json', import.meta.url)))
-const shortCommit = execFileSync('git', ['rev-parse', '--short=7', 'HEAD'], {
-  cwd: websiteRoot,
-  encoding: 'utf8'
-}).trim()
-const buildDate = new Date().toUTCString()
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
   title: 'mfsbo',
@@ -19,7 +13,7 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        '@': websiteRoot
+        '@': path.resolve(__dirname, '..')
       }
     }
   },
@@ -52,7 +46,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     footer: {
       message: 'Random thoughts on Tech',
-      copyright: `Copyright © mfsbo v${packageInfo.version} (${shortCommit}) ${buildDate}`
+      copyright: 'Copyright © ' + siteMetadata.app_info_name + ' v' + siteMetadata.app_info_version+" (" + siteMetadata.app_info_commitShortHash + ") " + siteMetadata.app_info_released_on.toUTCString()
     },
 
     // Improve mobile menu accessibility

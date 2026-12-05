@@ -5,6 +5,11 @@
     "lib": ["ES2022"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "checkJs": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
     
     // Type definitions
     "types": ["node", "gulp"],
@@ -26,7 +31,7 @@
     "noEmit": true
   },
   "include": [
-    "gulpfile.ts",
+    "gulpfile.mjs",
     "gulp/**/*.ts"
   ],
   "exclude": [
